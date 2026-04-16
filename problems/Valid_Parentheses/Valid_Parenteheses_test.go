@@ -35,13 +35,18 @@ func TestSolution(t *testing.T) {
 			input: "([)]",
 			want:  false,
 		},
+		{
+			name:  "exemple 6",
+			input: "]",
+			want:  false,
+		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			got := isValid(tt.input)
 			if got != tt.want {
-				t.Errorf("isPalindrome(%d) = %v, want %v", tt.input, got, tt.want)
+				t.Errorf("isValid(\"%s\") = %v, want %v", tt.input, got, tt.want)
 			}
 		})
 	}
