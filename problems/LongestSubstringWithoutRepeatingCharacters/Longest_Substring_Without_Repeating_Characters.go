@@ -5,31 +5,20 @@ func lengthOfLongestSubstring(s string) int {
 		return 0
 	}
 	maxL := 1
-	subS := string(s[0])
-	breaked := false
+	start := 0
 	for i := 1; i < len(s); i++ {
-		for j := 0; j < len(subS); j++ {
-			if s[i] == subS[j] {
-				if len(subS) > maxL {
-					maxL = len(subS)
+		for j := start; j < i; j++ {
+			if s[i] == s[j] {
+				if i-start > maxL {
+					maxL = i - start
 				}
-				if j+1 != len(subS) {
-					subS = subS[j+1:] + string(s[i])
-				} else {
-					subS = string(subS[j])
-				}
-				breaked = true
+				start = j + 1
 				break
 			}
 		}
-		if breaked {
-			breaked = false
-			continue
+		if i-start+1 > maxL {
+			maxL = i - start + 1
 		}
-		subS += string(s[i])
-	}
-	if len(subS) > maxL {
-		return len(subS)
 	}
 	return maxL
 }
